@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rachit Methwani — Portfolio</title>
+  <meta name="description" content="Portfolio of Rachit Methwani — CSE undergrad at SRM University-AP. Projects: AuraLMS, LitiGence, AppointMate. Skills in React, Next.js, Java, Python, ML." />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #121318;
+      --muted: #9aa4b2;
+      --text: #e6e8ec;
+      --brand: #6ea8fe;
+      --brand-2: #6ef3a5;
+      --card: #171922;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    /* Respect user preference */
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fb;
+        --panel: #ffffff;
+        --card: #ffffff;
+        --text: #222733;
+        --muted: #5a6473;
+        --brand: #2f6bff;
+        --brand-2: #0bbf7a;
+        --shadow: 0 10px 24px rgba(16,24,40,.08);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(110,168,254,.25), transparent 60%),
+                  radial-gradient(1200px 600px at 110% -10%, rgba(110,243,165,.20), transparent 60%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(140%) blur(8px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+    }
+    .nav {
+      max-width: 1100px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; gap: 16px; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: var(--shadow);
+    }
+    .brand h1 { font-size: 1.15rem; margin: 0; letter-spacing: .2px; }
+    nav a {
+      color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      padding: 8px 12px; border-radius: 10px; opacity: .9;
+    }
+    nav a:hover { background: color-mix(in oklab, var(--text) 8%, transparent); opacity: 1; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }
+    .hero-card {
+      background: var(--panel); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);
+      border: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+    }
+    .kicker { color: var(--brand-2); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; }
+    .title { font-size: clamp(1.6rem, 2.6vw, 2.3rem); margin: 8px 0 8px; line-height: 1.25; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+
+    .contact-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chip { padding: 10px 14px; border-radius: 999px; background: var(--card); border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); text-decoration: none; color: var(--text); }
+    .chip:hover { transform: translateY(-1px); }
+
+    /* Sections */
+    section { margin-top: 48px; }
+    .section-title { font-size: 1.4rem; margin: 0 0 16px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); }
+    .card h3 { margin: 6px 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0 0 10px; color: var(--muted); }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { background: color-mix(in oklab, var(--brand) 20%, var(--card)); color: var(--text); border: 1px solid color-mix(in oklab, var(--brand) 40%, transparent); padding: 6px 10px; border-radius: 999px; font-size: .85rem; }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+
+    .resume-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .btn { display: inline-block; padding: 12px 16px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #0b0c10; border-radius: 12px; text-decoration: none; font-weight: 800; box-shadow: var(--shadow); border: 0; }
+
+    footer { margin-top: 64px; padding: 26px 20px; text-align: center; color: var(--muted); }
+
+    /* Utilities */
+    .muted { color: var(--muted); }
+    .list { padding-left: 18px; margin: 10px 0 0; }
+    .list li { margin: 6px 0; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="Home">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Rachit Methwani</h1>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#education">Education</a>
+        <a href="#certs">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="hero-card">
+        <div class="kicker">CSE Undergrad • Developer</div>
+        <h2 class="title">Building practical AI + web experiences with clean UX and data-driven feedback.</h2>
+        <p class="subtitle">B.Tech in Computer Science (2022–2026) at SRM University–AP, India. Interested in full‑stack apps, applied AI, and learning tools.</p>
+        <div class="contact-bar" role="list">
+          <a class="chip" href="mailto:official.rachitmethwani@gmail.com">official.rachitmethwani@gmail.com</a>
+          <a class="chip" href="tel:+919868092982">+91 98680 92982</a>
+          <a class="chip" href="https://www.linkedin.com/in/rachitmethwani/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="chip" href="https://github.com/rachit-methwani-04" target="_blank" rel="noopener">GitHub</a>
+          <span class="chip" aria-label="Location">Amaravati, Andhra Pradesh</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>At a glance</h3>
+        <ul class="list muted">
+          <li>CGPA: 8.97</li>
+          <li>NSS Student Volunteer (2 years)</li>
+          <li>MongoDB Certified Associate Developer</li>
+          <li>National finalist at HackRx 5.0</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>AuraLMS</h3>
+          <p class="muted">AI‑powered technical interview simulator that generates personalized questions and feedback using Gemini Flash 2.0. Persistent history for progress tracking.</p>
+          <div class="badges"><span class="badge">React</span><span class="badge">Next.js</span><span class="badge">Gemini API</span></div>
+          <p><a class="btn" href="https://github.com/rachit-methwani-04/Aura-LMS" target="_blank" rel="noopener">View Repository</a></p>
+        </article>
+        <article class="card">
+          <h3>LitiGence</h3>
+          <p class="muted">Dataset + app for motor accident insurance fraud detection. ~500 records across 5 states; multilingual preprocessing; Gemini‑assisted analysis & UI.</p>
+          <div class="badges"><span class="badge">Next.js</span><span class="badge">Selenium</span><span class="badge">BeautifulSoup</span></div>
+          <p><a class="btn" href="https://github.com/rachit-methwani-04/litigence" target="_blank" rel="noopener">View Repository</a></p>
+        </article>
+        <article class="card">
+          <h3>AppointMate</h3>
+          <p class="muted">Appointment booking system with admin dashboard to adjust slots by doctor availability; improved booking efficiency and load times.</p>
+          <div class="badges"><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span><span class="badge">PHP</span><span class="badge">MySQL</span></div>
+          <p><a class="btn" href="https://github.com/rachit-methwani-04/appoint-mate" target="_blank" rel="noopener">View Repository</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="card">
+        <div class="two-col">
+          <div>
+            <h3>Research Intern · SRM University‑AP</h3>
+            <p class="muted">May 2024 – Aug 2024 · Amaravati, India</p>
+          </div>
+          <div>
+            <ul class="list">
+              <li>Built an AI mock‑interviewer that generates 5 tailored questions per session based on user details.</li>
+              <li>Added UX features like user recording and data management; integrated a rating system for feedback.</li>
+              <li>Tested across 20+ job roles to validate versatility and accuracy.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Programming</h3>
+          <p class="muted">C, C++, Python, Java</p>
+        </div>
+        <div class="card">
+          <h3>Web</h3>
+          <p class="muted">HTML, CSS, JavaScript, React.js, Next.js, MySQL, MongoDB</p>
+        </div>
+        <div class="card">
+          <h3>Coursework</h3>
+          <p class="muted">Machine Learning, Applied Data Science, Operating Systems, DBMS, OOPS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <h2 class="section-title">Achievements</h2>
+      <div class="card">
+        <ul class="list">
+          <li>Winner — Unfold 2024 (Rabble track), Bengaluru (5000+ participants)</li>
+          <li>Winner — HackSRM 6.0 (Six Ladders track), SRM University‑AP</li>
+          <li>National Finalist — HackRx 5.0, Bajaj Finserv (1000+ submissions)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="card">
+        <div class="two-col">
+          <div>
+            <h3>SRM University‑AP</h3>
+            <p class="muted">B.Tech, Computer Science Engineering · 2022–2026</p>
+          </div>
+          <div>
+            <ul class="list">
+              <li>CGPA: 8.97</li>
+              <li>NSS Student Volunteer (2 years)</li>
+              <li>Amaravati, Andhra Pradesh, India</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certs">
+      <h2 class="section-title">Certificates</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>MongoDB Certified Associate Developer</h3>
+          <p class="muted"><a class="chip" href="https://learn.mongodb.com/c/ouDkqBqFSqen9wDaSq2z6g" target="_blank" rel="noopener">Verify</a></p>
+        </div>
+        <div class="card">
+          <h3>NPTEL — The Joy of Computing Using Python</h3>
+          <p class="muted"><a class="chip" href="https://archive.nptel.ac.in/content/noc/NOC23/SEM2/Ecertificates/106/noc23-cs108/Course/NPTEL23CS108S3498235220313874.pdf" target="_blank" rel="noopener">View Certificate</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume">
+      <h2 class="section-title">Resume</h2>
+      <div class="card resume-box">
+        <p class="muted">Prefer a PDF? Download the latest resume.</p>
+        <a class="btn" href="Rachit-Methwani-Resume-ao20250728.pdf" download>Download Resume</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="card">
+        <div class="contact-bar">
+          <a class="chip" href="mailto:official.rachitmethwani@gmail.com">Email</a>
+          <a class="chip" href="tel:+919868092982">Call</a>
+          <a class="chip" href="https://www.linkedin.com/in/rachitmethwani/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="chip" href="https://github.com/rachit-methwani-04" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="muted">© 2025 · Rachit Methwani</footer>
+  </main>
+</body>
+</html>
